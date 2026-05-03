@@ -1,0 +1,56 @@
+<div class="container-fluid px-4 py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h5 class="fw-bold mb-0">Projects</h5>
+    <button class="btn btn-primary btn-sm" (click)="showForm = !showForm">+ New Project</button>
+  </div>
+  <div class="card mb-4 border-primary" *ngIf="showForm">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-5">
+          <label class="form-label">Project Name *</label>
+          <input class="form-control" [(ngModel)]="newName" />
+        </div>
+        <div class="col-md-5">
+          <label class="form-label">Description</label>
+          <input class="form-control" [(ngModel)]="newDesc" />
+        </div>
+        <div class="col-md-2 d-flex align-items-end gap-2">
+          <button class="btn btn-primary" (click)="create()">Save</button>
+          <button class="btn btn-secondary" (click)="showForm = false">X</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4" *ngFor="let p of projects">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between mb-2">
+            <h6 class="fw-bold mb-0">{{ p.name }}</h6>
+            <span class="badge"
+              [class.bg-success]="p.status === 'Active'"
+              [class.bg-warning]="p.status === 'OnHold'">{{ p.status }}</span>
+          </div>
+          <p class="text-muted small mb-3">{{ p.description }}</p>
+          <div class="d-flex gap-4 mb-3">
+            <div class="text-center">
+              <div class="fw-bold fs-5">{{ p.taskCount }}</div>
+              <div class="small text-muted">Tasks</div>
+            </div>
+            <div class="text-center">
+              <div class="fw-bold fs-5">{{ p.memberCount }}</div>
+              <div class="small text-muted">Members</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">Owner: {{ p.ownerName }}</small>
+            <button class="btn btn-outline-danger btn-sm" (click)="del(p.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 text-center text-muted py-5" *ngIf="!projects.length">
+      No projects yet. Click + New Project to create one.
+    </div>
+  </div>
+</div>

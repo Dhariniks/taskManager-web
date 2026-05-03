@@ -1,0 +1,110 @@
+<div class="container-fluid px-4 py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">Tasks</h5>
+    <button class="btn btn-primary btn-sm" (click)="openNewForm()">+ New Task</button>
+  </div>
+  <div class="card mb-3 border-primary" *ngIf="showForm">
+    <div class="card-header bg-primary text-white fw-bold">
+      {{ editingTask ? 'Edit Task' : 'New Task' }}
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Title *</label>
+          <input class="form-control" [(ngModel)]="form.title" />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Status</label>
+          <select class="form-select" [(ngModel)]="form.status">
+            <option>Todo</option>
+            <option>InProgress</option>
+            <option>Done</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Priority</label>
+          <select class="form-select" [(ngModel)]="form.priority">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Project</label>
+          <select class="form-select" [(ngModel)]="form.projectId">
+            <option *ngFor="let p of projects" [value]="p.id">{{ p.name }}</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Due Date</label>
+          <input type="date" class="form-control" [(ngModel)]="form.dueDate" />
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" rows="2" [(ngModel)]="form.description"></textarea>
+        </div>
+      </div>
+      <div class="mt-3 d-flex gap-2">
+        <button class="btn btn-primary" (click)="saveTask()">Save</button>
+        <button class="btn btn-secondary" (click)="showForm = false">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex gap-2 mb-3">
+    <select class="form-select form-select-sm" style="width: auto"
+      [(ngModel)]="filterStatus" (change)="loadTasks()">
+      <option value="">All Status</option>
+      <option>Todo</option><option>InProgress</option><option>Done</option>
+    </select>
+    <select class="form-select form-select-sm" style="width: auto"
+      [(ngModel)]="filterPriority" (change)="loadTasks()">
+      <option value="">All Priority</option>
+      <option>High</option><option>Medium</option><option>Low</option>
+    </select>
+    <select class="form-select form-select-sm" style="width: auto"
+      [(ngModel)]="filterProject" (change)="loadTasks()">
+      <option [value]="0">All Projects</option>
+      <option *ngFor="let p of projects" [value]="p.id">{{ p.name }}</option>
+    </select>
+  </div>
+  <div class="card border-0 shadow-sm">
+    <div *ngIf="loading" class="text-center py-4">
+      <div class="spinner-border text-primary spinner-border-sm"></div>
+    </div>
+    <table class="table table-hover mb-0" *ngIf="!loading">
+      <thead class="table-light">
+        <tr>
+          <th>Title</th><th>Project</th><th>Assigned To</th>
+          <th>Priority</th><th>Status</th><th>Due</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of tasks">
+          <td class="fw-semibold">{{ t.title }}</td>
+          <td class="small text-muted">{{ t.projectName }}</td>
+          <td class="small">{{ t.assignedToName ?? '—' }}</td>
+          <td><span class="badge bg-{{ priorityClass(t.priority) }}">{{ t.priority }}</span></td>
+          <td>
+            <select class="form-select form-select-sm" style="width: auto"
+              [value]="t.status"
+              (change)="changeStatus(t, $any($event.target).value)">
+              <option>Todo</option>
+              <option>InProgress</option>
+              <option>Done</option>
+            </select>
+          </td>
+          <td class="small text-muted">{{ t.dueDate | date:'dd MMM' }}</td>
+          <td>
+            <button class="btn btn-outline-secondary btn-sm me-1" (click)="editTask(t)">Edit</button>
+            <button class="btn btn-outline-danger btn-sm" (click)="deleteTask(t.id)">Del</button>
+          </td>
+        </tr>
+        <tr *ngIf="!tasks.length">
+          <td colspan="7" class="text-center text-muted py-4">
+            No tasks found. Click + New Task to add one.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

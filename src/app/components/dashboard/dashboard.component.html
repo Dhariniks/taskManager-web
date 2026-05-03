@@ -1,0 +1,82 @@
+<div class="container-fluid px-4 py-4">
+  <h5 class="fw-bold mb-4">Welcome back, {{ auth.currentUser?.fullName }}</h5>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+  <div *ngIf="!loading && data">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-2">
+        <div class="card text-center border-0 shadow-sm">
+          <div class="card-body py-3">
+            <div class="fs-3 fw-bold text-primary">{{ data.totalTasks }}</div>
+            <div class="small text-muted">Total Tasks</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="card text-center border-0 shadow-sm">
+          <div class="card-body py-3">
+            <div class="fs-3 fw-bold text-secondary">{{ data.todoTasks }}</div>
+            <div class="small text-muted">To Do</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="card text-center border-0 shadow-sm">
+          <div class="card-body py-3">
+            <div class="fs-3 fw-bold text-primary">{{ data.inProgressTasks }}</div>
+            <div class="small text-muted">In Progress</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="card text-center border-0 shadow-sm">
+          <div class="card-body py-3">
+            <div class="fs-3 fw-bold text-success">{{ data.doneTasks }}</div>
+            <div class="small text-muted">Done</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="card text-center border-0 shadow-sm">
+          <div class="card-body py-3">
+            <div class="fs-3 fw-bold text-info">{{ data.totalProjects }}</div>
+            <div class="small text-muted">Projects</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="card text-center border-0 shadow-sm">
+          <div class="card-body py-3">
+            <div class="fs-3 fw-bold text-danger">{{ data.overdueTasks }}</div>
+            <div class="small text-muted">Overdue</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-bold">My Recent Tasks</div>
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Task</th><th>Project</th><th>Priority</th><th>Status</th><th>Due</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of data.myRecentTasks">
+            <td class="fw-semibold">{{ t.title }}</td>
+            <td class="text-muted small">{{ t.projectName }}</td>
+            <td><span class="badge bg-{{ priorityClass(t.priority) }}">{{ t.priority }}</span></td>
+            <td><span class="badge bg-{{ statusClass(t.status) }}">{{ t.status }}</span></td>
+            <td class="small text-muted">{{ t.dueDate | date:'dd MMM' }}</td>
+          </tr>
+          <tr *ngIf="!data.myRecentTasks.length">
+            <td colspan="5" class="text-center text-muted py-3">No tasks assigned to you yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
